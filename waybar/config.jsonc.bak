@@ -1,0 +1,114 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top", 
+    "position": "top", 
+    "height": 40, 
+    "margin": 0,
+    "spacing": 0,
+
+    "modules-left": [   
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+
+    // Centre = data and time
+    "modules-center": [
+        "clock"
+        
+    ],
+
+    "modules-right": [
+        "pulseaudio",
+        "cpu",
+        "memory",        // <--- Added Memory Module Here  // <--- Added Temperature Module Here
+        "battery",
+        "backlight",
+        "custom/MediaControl",
+        "tray"
+    ],
+    
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": true,
+        "warp-on-scroll": true,
+        "format": "{name}: {icon}",
+        "format-icons": {
+            "1" : "🖵",
+            "2" : "🖵",
+            "3" : "🖵",
+            "4" : "🖵",
+            "5" : "🖵",
+            "urgent": "",
+            "focused": "",
+            "default": ""
+        }
+    },
+
+    // Right Module Configuration
+    "tray": {
+        // "icon-size": 21,
+        "spacing": 20
+    },
+
+    "clock": {
+            // "timezone": "India/Kolkata",
+            "format": "{:%H:%M %A, %d %B}",
+            "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+            "interval": 1
+        },
+
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+
+    // Memory Module Configuration
+    "memory": {
+        "format": "{used}G/{total}G ", // Displays used GIB and total GIB with an icon
+        // "format": "{percentage}% ", // Alternatively, display as a percentage
+        "tooltip": true, // Show a tooltip on hover
+        "interval": 5, // Update every 5 seconds
+        "states": {
+            "warning": 80, // Text color changes if usage exceeds 80%
+            "critical": 90 // Text color changes if usage exceeds 90%
+        },
+        "format-icons": ["ori", "mori", "hori"] // Example icons for different states (requires a font like Nerd Font)
+    },
+    "backlight": {
+        "device": "brightnessctl", 
+        "format": "{percent}% {icon}",
+        "format-icons": ["", "", "", "", "", "", "", "", ""],
+        "scroll-step": 1
+    },
+
+
+    "battery": {
+        "states": {
+        "warning": 30,
+        "critical": 15,
+    },
+      "format": "{icon} {capacity}%",
+      "format-charging": "󰂄 {capacity}%",
+      "format-plugged": "󱟦 {capacity}%",
+      "format-full": "󰁹 {capacity}%",
+      "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}  {format_source}",
+        "format-bluetooth": "{volume}% {icon} {format_source}",
+        "format-bluetooth-muted": " {icon} {format_source}",
+        "format-muted": " {format_source}",
+        "format-source": "{volume}% ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    }
+}
